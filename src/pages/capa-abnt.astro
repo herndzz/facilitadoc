@@ -73,6 +73,7 @@ const faqs = [
 
 const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
 const pageUrl = new URL('/capa-abnt', siteBase).toString();
+const currentYear = String(new Date().getFullYear());
 
 const jsonLd = [
   {
@@ -129,7 +130,7 @@ const jsonLd = [
       </p>
     </header>
 
-    <AbntCoverGen client:load />
+    <AbntCoverGen defaultYear={currentYear} client:load />
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

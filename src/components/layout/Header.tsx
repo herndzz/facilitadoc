@@ -71,7 +71,7 @@ export default function Header({ currentPath }: HeaderProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-50 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-50 md:hidden"
         >
           {menuOpen ? (
             <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
@@ -97,7 +97,7 @@ export default function Header({ currentPath }: HeaderProps) {
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
+                    className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-blue-50 text-[#2563EB]'
                         : 'text-[#0F172A] hover:bg-slate-100'

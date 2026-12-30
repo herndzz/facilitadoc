@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -31,7 +31,11 @@ const EXAMPLE_COVER = {
   city: 'Belo Horizonte',
 };
 
-export default function AbntCoverGen() {
+export interface AbntCoverGenProps {
+  defaultYear?: string;
+}
+
+export default function AbntCoverGen({ defaultYear = '2026' }: AbntCoverGenProps) {
   const instId = useId();
   const courseId = useId();
   const authorsId = useId();
@@ -53,8 +57,13 @@ export default function AbntCoverGen() {
   const [discipline, setDiscipline] = useState('');
   const [advisor, setAdvisor] = useState('');
   const [city, setCity] = useState('');
-  const [year, setYear] = useState(() => String(new Date().getFullYear()));
+  const [year, setYear] = useState(defaultYear);
   const [font, setFont] = useState<AbntCoverFont>('Arial');
+
+  useEffect(() => {
+    const clientYear = String(new Date().getFullYear());
+    setYear((prev) => (prev === defaultYear ? clientYear : prev));
+  }, [defaultYear]);
 
   const [previewPage, setPreviewPage] = useState<PreviewPage>('capa');
   const [isExporting, setIsExporting] = useState(false);
@@ -108,7 +117,7 @@ export default function AbntCoverGen() {
   const displayTitle = title.trim().toLocaleUpperCase('pt-BR') || 'TÍTULO DO TRABALHO ACADÊMICO';
   const displaySubtitle = subtitle.trim();
   const displayCity = city.trim() || 'Cidade';
-  const displayYear = year.trim() || String(new Date().getFullYear());
+  const displayYear = year.trim() || defaultYear;
 
   const handleLoadExample = () => {
     setErrorMessage('');
@@ -210,7 +219,7 @@ export default function AbntCoverGen() {
               <button
                 type="button"
                 onClick={handleLoadExample}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50 sm:min-h-[36px]"
               >
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 <span>Preencher exemplo</span>
@@ -220,7 +229,7 @@ export default function AbntCoverGen() {
                 onClick={handleClear}
                 title="Limpar formulário"
                 aria-label="Limpar formulário"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 sm:h-9 sm:w-9"
               >
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               </button>
@@ -436,7 +445,7 @@ export default function AbntCoverGen() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setFont(option)}
-                      className={`rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                         selected
                           ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
                           : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1]'
@@ -505,7 +514,7 @@ export default function AbntCoverGen() {
                 <button
                   type="button"
                   onClick={() => setPreviewPage('capa')}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                  className={`min-h-[44px] rounded-md px-2.5 py-1 transition-colors sm:min-h-[34px] ${
                     previewPage === 'capa'
                       ? 'bg-white text-[#0F172A] shadow-xs'
                       : 'text-[#64748B] hover:text-[#0F172A]'
@@ -517,7 +526,7 @@ export default function AbntCoverGen() {
                   <button
                     type="button"
                     onClick={() => setPreviewPage('folha')}
-                    className={`rounded-md px-2.5 py-1 transition-colors ${
+                    className={`min-h-[44px] rounded-md px-2.5 py-1 transition-colors sm:min-h-[34px] ${
                       previewPage === 'folha'
                         ? 'bg-white text-[#0F172A] shadow-xs'
                         : 'text-[#64748B] hover:text-[#0F172A]'
@@ -529,7 +538,7 @@ export default function AbntCoverGen() {
                 <button
                   type="button"
                   onClick={() => setPreviewPage('texto')}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                  className={`min-h-[44px] rounded-md px-2.5 py-1 transition-colors sm:min-h-[34px] ${
                     previewPage === 'texto'
                       ? 'bg-white text-[#0F172A] shadow-xs'
                       : 'text-[#64748B] hover:text-[#0F172A]'

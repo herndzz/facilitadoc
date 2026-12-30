@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AdSlot from '@/components/ui/AdSlot.astro';
 import AffiliateCard from '@/components/ui/AffiliateCard';
 import TextCleaner from '@/components/tools/TextCleaner';
+import { AFFILIATE_OFFERS } from '@/lib/affiliates';
 import { SITE_CONFIG } from '@/config/site';
 
 const pageTitle = `Limpador de Texto & Word ABNT — ${SITE_CONFIG.name}`;
@@ -260,8 +261,8 @@ const jsonLd = [
       badge="Dica de produtividade"
       title="Vai imprimir seu TCC ou apostila depois de formatar?"
       description="Se você imprime trabalhos com frequência, uma impressora tanque de tinta ou um guia atualizado de normas ABNT ajuda a economizar tempo e dinheiro ao longo do semestre."
-      ctaLabel="Ver impressoras tanque de tinta"
-      href="https://www.amazon.com.br/s?k=impressora+tanque+de+tinta"
+      ctaLabel={AFFILIATE_OFFERS.inkTankPrinter.ctaLabel}
+      href={AFFILIATE_OFFERS.inkTankPrinter.href}
     />
   </section>
 </BaseLayout>

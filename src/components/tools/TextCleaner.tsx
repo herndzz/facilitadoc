@@ -41,7 +41,7 @@ function ToggleRow({ id, label, description, checked, onChange }: ToggleRowProps
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+      className={`group flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
         checked
           ? 'border-blue-200 bg-blue-50/50 text-[#0F172A]'
           : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0F172A]'
@@ -184,7 +184,10 @@ export default function TextCleaner() {
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        success = document.execCommand('copy');
+        const docWithLegacyCopy = document as Document & {
+          execCommand?: (commandId: string) => boolean;
+        };
+        success = Boolean(docWithLegacyCopy.execCommand?.('copy'));
         document.body.removeChild(temp);
       } catch {
         success = false;
@@ -254,7 +257,7 @@ export default function TextCleaner() {
             <button
               type="button"
               onClick={handleLoadExample}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50 sm:min-h-[36px]"
             >
               <Sparkles className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Colar exemplo bagunçado</span>
@@ -264,7 +267,7 @@ export default function TextCleaner() {
               <button
                 type="button"
                 onClick={handleUndo}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0F172A]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0F172A] sm:min-h-[36px]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 <span>Desfazer</span>
@@ -275,7 +278,7 @@ export default function TextCleaner() {
               <button
                 type="button"
                 onClick={handleClearField}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 sm:min-h-[36px]"
               >
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 <span>Limpar campo</span>
@@ -428,7 +431,7 @@ export default function TextCleaner() {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => setSelectedFont(font)}
-                    className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:flex-none ${
+                    className={`min-h-[44px] flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[36px] sm:flex-none ${
                       isSelected
                         ? 'bg-white text-[#0F172A] shadow-xs'
                         : 'text-[#64748B] hover:text-[#0F172A]'

@@ -13,6 +13,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AdSlot from '@/components/ui/AdSlot.astro';
 import AffiliateCard from '@/components/ui/AffiliateCard';
 import PrivacyBadge from '@/components/ui/PrivacyBadge';
+import { AFFILIATE_OFFERS } from '@/lib/affiliates';
 import { SITE_CONFIG, TOOL_ITEMS } from '@/config/site';
 
 const iconByKey = {
@@ -176,7 +177,14 @@ const jsonLd = [
     </div>
 
     <div class="mt-10">
-      <AffiliateCard href="https://www.amazon.com.br/s?k=impressora+tanque+de+tinta" />
+      <AffiliateCard
+        icon={AFFILIATE_OFFERS.inkTankPrinter.icon}
+        badge={AFFILIATE_OFFERS.inkTankPrinter.badge}
+        title={AFFILIATE_OFFERS.inkTankPrinter.title}
+        description={AFFILIATE_OFFERS.inkTankPrinter.description}
+        ctaLabel={AFFILIATE_OFFERS.inkTankPrinter.ctaLabel}
+        href={AFFILIATE_OFFERS.inkTankPrinter.href}
+      />
     </div>
   </section>
 </BaseLayout>

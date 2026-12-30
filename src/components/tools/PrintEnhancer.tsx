@@ -764,21 +764,21 @@ export default function PrintEnhancer() {
                     <button
                       type="button"
                       onClick={() => void processPdfFile(pendingLargePdf.file, LARGE_PDF_PAGE_WARNING)}
-                      className="rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                      className="min-h-[44px] rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                     >
                       Processar primeiras {LARGE_PDF_PAGE_WARNING} páginas (recomendado)
                     </button>
                     <button
                       type="button"
                       onClick={() => void processPdfFile(pendingLargePdf.file)}
-                      className="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
+                      className="min-h-[44px] rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
                     >
                       Processar todas ({pendingLargePdf.totalPages})
                     </button>
                     <button
                       type="button"
                       onClick={() => setPendingLargePdf(null)}
-                      className="rounded-lg px-3 py-2 text-xs font-medium text-amber-800 hover:underline"
+                      className="min-h-[44px] rounded-lg px-3 py-2 text-xs font-medium text-amber-800 hover:underline"
                     >
                       Cancelar
                     </button>
@@ -845,7 +845,7 @@ export default function PrintEnhancer() {
                   <button
                     type="button"
                     onClick={handleResetEnhance}
-                    className="shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:bg-slate-100 hover:text-[#0F172A]"
+                    className="min-h-[44px] shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:bg-slate-100 hover:text-[#0F172A] sm:min-h-[36px]"
                   >
                     Trocar arquivo
                   </button>
@@ -864,7 +864,7 @@ export default function PrintEnhancer() {
                           key={preset.id}
                           type="button"
                           onClick={() => handleApplyPreset(preset.id)}
-                          className={`rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                          className={`min-h-[44px] rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
                             isSelected
                               ? 'border-[#2563EB] bg-blue-50/70 text-[#0F172A]'
                               : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1]'
@@ -892,7 +892,7 @@ export default function PrintEnhancer() {
                         setActivePreset(null);
                         setMode('bw-economic');
                       }}
-                      className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
                         mode === 'bw-economic'
                           ? 'border-[#2563EB] bg-[#2563EB] text-white'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -906,7 +906,7 @@ export default function PrintEnhancer() {
                         setActivePreset(null);
                         setMode('color-bright');
                       }}
-                      className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
                         mode === 'color-bright'
                           ? 'border-[#2563EB] bg-[#2563EB] text-white'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -988,7 +988,7 @@ export default function PrintEnhancer() {
                     type="button"
                     onClick={handleDownloadEnhancedPng}
                     disabled={progress.active}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-blue-50 hover:text-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-blue-50 hover:text-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                     <span>
@@ -1019,7 +1019,7 @@ export default function PrintEnhancer() {
                         key={option.id}
                         type="button"
                         onClick={() => setPreviewView(option.id)}
-                        className={`rounded-md px-2.5 py-1 transition-colors ${
+                        className={`min-h-[44px] rounded-md px-2.5 py-1 transition-colors sm:min-h-[34px] ${
                           previewView === option.id
                             ? 'bg-white text-[#0F172A] shadow-xs'
                             : 'text-[#64748B] hover:text-[#0F172A]'
@@ -1107,7 +1107,7 @@ export default function PrintEnhancer() {
                       type="button"
                       disabled={currentPageIndex === 0}
                       onClick={() => setCurrentPageIndex((prev) => Math.max(0, prev - 1))}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[36px]"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Anterior</span>
@@ -1123,7 +1123,7 @@ export default function PrintEnhancer() {
                       onClick={() =>
                         setCurrentPageIndex((prev) => Math.min(pages.length - 1, prev + 1))
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[36px]"
                     >
                       <span>Próxima</span>
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1191,7 +1191,7 @@ export default function PrintEnhancer() {
                     <button
                       type="button"
                       onClick={() => setA4Layout('stacked-2')}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                         a4Layout === 'stacked-2'
                           ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -1202,7 +1202,7 @@ export default function PrintEnhancer() {
                     <button
                       type="button"
                       onClick={() => setA4Layout('grid-2x2')}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                         a4Layout === 'grid-2x2'
                           ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -1221,7 +1221,7 @@ export default function PrintEnhancer() {
                     <button
                       type="button"
                       onClick={() => setA4Scale('real-rg')}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                         a4Scale === 'real-rg'
                           ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -1232,7 +1232,7 @@ export default function PrintEnhancer() {
                     <button
                       type="button"
                       onClick={() => setA4Scale('fit-slot')}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                         a4Scale === 'fit-slot'
                           ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-50'
@@ -1316,7 +1316,7 @@ export default function PrintEnhancer() {
                             onClick={() => handleRotateA4Item(item.id)}
                             title="Girar 90°"
                             aria-label={`Girar ${item.name} em 90 graus`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] sm:h-9 sm:w-9"
                           >
                             <RotateCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                           </button>
@@ -1326,7 +1326,7 @@ export default function PrintEnhancer() {
                             disabled={index === 0}
                             title="Subir"
                             aria-label={`Mover ${item.name} para cima`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
                           >
                             <ArrowUp className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                           </button>
@@ -1336,7 +1336,7 @@ export default function PrintEnhancer() {
                             disabled={index === a4Items.length - 1}
                             title="Descer"
                             aria-label={`Mover ${item.name} para baixo`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
                           >
                             <ArrowDown className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                           </button>
@@ -1345,7 +1345,7 @@ export default function PrintEnhancer() {
                             onClick={() => handleRemoveA4Item(item.id)}
                             title="Remover"
                             aria-label={`Remover ${item.name}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 sm:h-9 sm:w-9"
                           >
                             <Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                           </button>

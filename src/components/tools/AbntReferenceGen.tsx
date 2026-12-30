@@ -403,7 +403,7 @@ export default function AbntReferenceGen() {
                   setErrorMessage('');
                   setActiveTab(tab.id);
                 }}
-                className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                   isSelected
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'bg-[#F8FAFC] text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]'
@@ -424,7 +424,7 @@ export default function AbntReferenceGen() {
             <button
               type="button"
               onClick={handleLoadExample}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50 sm:min-h-[36px]"
             >
               <Sparkles className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Preencher exemplo</span>
@@ -432,7 +432,7 @@ export default function AbntReferenceGen() {
             <button
               type="button"
               onClick={handleClearCurrentForm}
-              className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:bg-slate-50 hover:text-[#0F172A]"
+              className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:bg-slate-50 hover:text-[#0F172A] sm:min-h-[36px]"
             >
               Limpar
             </button>
@@ -570,7 +570,7 @@ export default function AbntReferenceGen() {
                   onClick={() =>
                     setWebsite((prev) => ({ ...prev, accessDate: getTodayIsoDate() }))
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
                 >
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Hoje</span>
@@ -991,7 +991,7 @@ export default function AbntReferenceGen() {
                   onClick={() =>
                     setYoutube((prev) => ({ ...prev, accessDate: getTodayIsoDate() }))
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
                 >
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Hoje</span>
@@ -1022,7 +1022,7 @@ export default function AbntReferenceGen() {
               type="button"
               onClick={handleAddReference}
               disabled={!hasPreviewContent}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Plus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
               <span>Adicionar à lista</span>
@@ -1032,7 +1032,7 @@ export default function AbntReferenceGen() {
               type="button"
               onClick={() => void handleCopySingle(currentPreview, 'preview')}
               disabled={!hasPreviewContent}
-              className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                 copiedKey === 'preview'
                   ? 'border-[#059669] bg-emerald-50 text-[#059669]'
                   : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-slate-50'
@@ -1097,7 +1097,7 @@ export default function AbntReferenceGen() {
               <button
                 type="button"
                 onClick={handleClearList}
-                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 sm:min-h-[36px]"
               >
                 Limpar lista
               </button>
@@ -1133,7 +1133,7 @@ export default function AbntReferenceGen() {
                       onClick={() => void handleCopySingle(ref, ref.id)}
                       title="Copiar esta referência"
                       aria-label="Copiar referência"
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors sm:h-9 sm:w-9 ${
                         copiedKey === ref.id
                           ? 'border-[#059669] bg-emerald-50 text-[#059669]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#2563EB] hover:text-[#2563EB]'
@@ -1150,7 +1150,7 @@ export default function AbntReferenceGen() {
                       onClick={() => handleRemoveReference(ref.id)}
                       title="Remover referência"
                       aria-label="Remover referência"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 sm:h-9 sm:w-9"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                     </button>
@@ -1195,7 +1195,7 @@ export default function AbntReferenceGen() {
                       role="radio"
                       aria-checked={exportFont === option}
                       onClick={() => setExportFont(option)}
-                      className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:flex-none ${
+                      className={`min-h-[44px] flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[36px] sm:flex-none ${
                         exportFont === option
                           ? 'bg-white text-[#0F172A] shadow-xs'
                           : 'text-[#64748B] hover:text-[#0F172A]'
