@@ -1,0 +1,262 @@
+---
+import { CheckCircle2, ChevronDown, ChevronRight, Layers, Printer } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/ui/AdSlot.astro';
+import AffiliateCard from '@/components/ui/AffiliateCard';
+import PrintEnhancer from '@/components/tools/PrintEnhancer';
+import { AFFILIATE_OFFERS } from '@/lib/affiliates';
+import { SITE_CONFIG } from '@/config/site';
+
+const pageTitle = `Impressão Econômica & RG na Folha A4 — ${SITE_CONFIG.name}`;
+const pageDescription =
+  'Clareie fotos e PDFs escuros para deixar o fundo branco e economizar tinta na impressão, ou junte frente e verso do RG, CPF e CNH na mesma folha A4 grátis no navegador.';
+
+const enhanceSteps = [
+  {
+    number: '1',
+    title: 'Envie a foto ou o PDF escuro',
+    description:
+      'Escolha uma foto de caderno, boleto, documento (JPG, PNG, WebP) ou um PDF inteiro. Tudo fica somente no seu aparelho.',
+  },
+  {
+    number: '2',
+    title: 'Escolha um preset ou ajuste os sliders',
+    description:
+      'Use "Foto de Caderno", "PDF Escuro" ou "Boleto/Documento" e compare o resultado em tempo real com o slider Antes e Depois.',
+  },
+  {
+    number: '3',
+    title: 'Baixe pronto para imprimir',
+    description:
+      'Exporte um PDF A4 já limpo para impressão econômica ou baixe a imagem em PNG com fundo branco e letras nítidas.',
+  },
+] as const;
+
+const faqs = [
+  {
+    question: 'As fotos do meu RG, CPF ou CNH são enviadas para algum servidor?',
+    answer:
+      'Não. Todo o processamento de imagem e geração de PDF acontece exclusivamente no navegador usando HTML5 Canvas, pdfjs-dist e pdf-lib. Nenhum arquivo sai do seu celular ou computador.',
+  },
+  {
+    question: 'Qual a diferença entre "Fundo Branco Econômico (P&B)" e "Colorido Clareado"?',
+    answer:
+      'O modo Fundo Branco Econômico (P&B) transforma o papel em branco puro (#FFFFFF) e deixa as letras em preto nítido — ideal para gastar o mínimo de tinta em textos e apostilas. Já o modo Colorido Clareado remove o cinza e as sombras preservando cores de carimbos, logos e assinaturas.',
+  },
+  {
+    question: 'A opção "Tamanho real aproximado de RG" imprime na medida certa?',
+    answer:
+      'Sim, ela respeita a proporção aproximada de um documento de identificação (até 105 × 72 mm) dentro das margens seguras de 15 mm da folha A4. Na hora de imprimir, selecione "Tamanho real (100%)" nas configurações da impressora.',
+  },
+  {
+    question: 'Funciona com PDFs de várias páginas no celular?',
+    answer:
+      'Sim. O leitor converte página a página sem travar a tela. Para PDFs com mais de 20 páginas, a ferramenta exibe um aviso permitindo processar primeiro as 20 páginas iniciais ou todas de uma vez, conforme a memória do aparelho.',
+  },
+] as const;
+
+const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
+const pageUrl = new URL('/clarear-imprimir', siteBase).toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Kit Impressão Econômica e Folha A4 — FacilitaDoc',
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    inLanguage: SITE_CONFIG.lang,
+    description: pageDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BRL',
+    },
+    featureList: [
+      'Clareamento adaptativo de fundo escuro e amarelado em fotos e PDFs',
+      'Modo Fundo Branco Econômico (P&B) e Colorido Clareado',
+      'Comparação visual Antes e Depois em tempo real',
+      'Montagem de frente e verso de RG, CPF e CNH na mesma folha A4',
+      'Rotação em 90°, reordenação e margens seguras de 15 mm',
+      'Exportação em PDF A4 e PNG sem envio para servidores',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <!-- Primeira dobra: título direto + ferramenta completa -->
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-[#64748B]">
+      <a href="/" class="transition-colors hover:text-[#2563EB]">Início</a>
+      <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden={true} />
+      <span class="font-medium text-[#0F172A]">Impressão Econômica</span>
+    </nav>
+
+    <header class="mb-5">
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+        Impressão Econômica &amp; Folha A4
+      </h1>
+      <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+        Clareie fotos e PDFs escuros para economizar tinta ou junte frente e verso do RG, CPF e CNH
+        em uma única folha A4 — direto no navegador.
+      </p>
+    </header>
+
+    <PrintEnhancer client:load />
+
+    <!-- Dica discreta pós-download (configurável em src/lib/affiliates.ts) -->
+    <div class="mt-6">
+      <AffiliateCard
+        icon={AFFILIATE_OFFERS.inkTankPrinter.icon}
+        badge={AFFILIATE_OFFERS.inkTankPrinter.badge}
+        title={AFFILIATE_OFFERS.inkTankPrinter.title}
+        description={AFFILIATE_OFFERS.inkTankPrinter.description}
+        ctaLabel={AFFILIATE_OFFERS.inkTankPrinter.ctaLabel}
+        href={AFFILIATE_OFFERS.inkTankPrinter.href}
+      />
+    </div>
+  </section>
+
+  <!-- Espaço reservado para anúncio (zero CLS) -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <AdSlot format="horizontal" class="my-6 sm:my-8" />
+  </section>
+
+  <!-- Conteúdo útil de SEO -->
+  <section class="mx-auto max-w-6xl space-y-10 px-4 pt-4 pb-14 sm:px-6 sm:pb-16 lg:px-8">
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex items-start gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+          <Printer className="h-5 w-5" strokeWidth={2} aria-hidden={true} />
+        </span>
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+            Como clarear foto ou PDF escuro para economizar tinta
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#64748B] sm:text-[0.95rem]">
+            Imprimir fotos de celular ou PDFs escaneados com fundo cinza consome muita tinta preta
+            e deixa o texto borrado. Veja como preparar a folha em segundos:
+          </p>
+        </div>
+      </div>
+
+      <ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          enhanceSteps.map((step) => (
+            <li class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-sm font-bold text-white">
+                {step.number}
+              </span>
+              <h3 class="mt-3 text-sm font-bold text-[#0F172A] sm:text-[0.95rem]">{step.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                {step.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex items-start gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
+          <Layers className="h-5 w-5" strokeWidth={2} aria-hidden={true} />
+        </span>
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+            Como colocar frente e verso do RG ou CNH na mesma folha A4
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#64748B] sm:text-[0.95rem]">
+            Use a aba <strong>Juntar Frente e Verso (RG/CPF) no A4</strong> para montar tudo em
+            uma única página sem precisar abrir editores de imagem:
+          </p>
+        </div>
+      </div>
+
+      <ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <li class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#334155]">
+          <CheckCircle2
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+            strokeWidth={2.2}
+            aria-hidden={true}
+          />
+          <span>
+            <strong>2 documentos empilhados ou Grade 2×2:</strong> perfeito para RG e CNH frente e
+            verso, ou até 4 comprovantes na mesma folha.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#334155]">
+          <CheckCircle2
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+            strokeWidth={2.2}
+            aria-hidden={true}
+          />
+          <span>
+            <strong>Margens seguras de 15 mm:</strong> evita cortes nas bordas mesmo em impressoras
+            domésticas que não imprimem até o limite do papel.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#334155]">
+          <CheckCircle2
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+            strokeWidth={2.2}
+            aria-hidden={true}
+          />
+          <span>
+            <strong>Gire e reordene em 1 clique:</strong> se a foto saiu de lado no celular, use o
+            botão de girar 90° e confira no preview ao vivo.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#334155]">
+          <CheckCircle2
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+            strokeWidth={2.2}
+            aria-hidden={true}
+          />
+          <span>
+            <strong>Clareamento automático opcional:</strong> suaviza sombras da mesa mantendo
+            cores, fotos e assinaturas legíveis.
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+        Perguntas frequentes
+      </h2>
+
+      <div class="mt-5 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0]">
+        {
+          faqs.map((faq) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F8FAFC] sm:text-[0.95rem] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-150 group-open:rotate-180"
+                  strokeWidth={2}
+                  aria-hidden={true}
+                />
+              </summary>
+              <div class="px-5 pb-4 text-sm leading-relaxed text-[#64748B]">{faq.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
