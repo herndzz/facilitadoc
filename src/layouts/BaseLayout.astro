@@ -1,0 +1,96 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer.astro';
+import { SITE_CONFIG } from '@/config/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonicalUrl = canonical ?? new URL(normalizedPath, siteBase).toString();
+const resolvedOgImage = ogImage ? new URL(ogImage, siteBase).toString() : undefined;
+const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
+
+const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
+---
+
+<!doctype html>
+<html lang={SITE_CONFIG.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563EB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={robotsContent} />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+
+    {
+      serializedJsonLd && (
+        <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
+      )
+    }
+  </head>
+  <body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased">
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-md"
+    >
+      Pular para o conteúdo principal
+    </a>
+
+    <div class="flex min-h-screen flex-col">
+      <Header currentPath={Astro.url.pathname} client:load />
+
+      <main id="conteudo-principal" class="flex-1">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+  </body>
+</html>

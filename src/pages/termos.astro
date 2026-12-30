@@ -1,0 +1,139 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+
+const pageTitle = `Termos de Uso — ${SITE_CONFIG.name}`;
+const pageDescription =
+  'Leia os Termos de Uso do FacilitaDoc: regras de utilização das ferramentas gratuitas de formatação ABNT e preparo de documentos para impressão.';
+
+const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: new URL('/termos', siteBase).toString(),
+  inLanguage: SITE_CONFIG.lang,
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] transition-colors hover:text-[#2563EB]"
+    >
+      <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden={true} />
+      <span>Voltar para a página inicial</span>
+    </a>
+
+    <div class="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-10">
+      <header class="border-b border-[#E2E8F0] pb-6">
+        <h1 class="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+          Termos de Uso
+        </h1>
+        <p class="mt-2 text-sm text-[#64748B]">
+          Última atualização: {SITE_CONFIG.lastUpdated}
+        </p>
+      </header>
+
+      <div class="mt-8 space-y-8 text-[0.95rem] leading-relaxed text-[#334155]">
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">1. Aceitação e finalidade do serviço</h2>
+          <p>
+            Ao acessar e utilizar o <strong>{SITE_CONFIG.name}</strong>, você concorda com estes
+            Termos de Uso. O site oferece utilitários gratuitos executados no navegador para
+            limpeza de texto, formatação de capa, folha de rosto e referências no padrão ABNT,
+            além de preparo e clareamento de imagens e documentos para impressão em folha A4.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">
+            2. Conferência e responsabilidade pelos documentos
+          </h2>
+          <p>
+            As ferramentas seguem as diretrizes gerais das normas brasileiras mais utilizadas (como
+            ABNT NBR 14724 e NBR 6023). No entanto, faculdades, escolas e bancas podem adotar
+            manuais próprios com variações específicas de margem, espaçamento, fonte ou ordem de
+            elementos.
+          </p>
+          <p>
+            Por isso, <strong>cabe ao usuário revisar integralmente</strong> o material gerado ou
+            preparado antes da entrega oficial, protocolo ou impressão definitiva. Ao lidar com
+            documentos pessoais em computadores compartilhados (como lan houses ou bibliotecas),
+            lembre-se também de remover os arquivos baixados e fechar a aba após o uso.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">3. Uso permitido</h2>
+          <p>Você concorda em utilizar o {SITE_CONFIG.name} apenas para finalidades lícitas, comprometendo-se a não:</p>
+          <ul class="list-disc space-y-1.5 pl-5">
+            <li>Adulterar, falsificar ou criar documentos oficiais ou de identificação de forma ilegal.</li>
+            <li>Sobrecarregar, atacar ou tentar comprometer a estabilidade da infraestrutura do site.</li>
+            <li>Copiar ou redistribuir o código, layout e conteúdo editorial do {SITE_CONFIG.name} como produto concorrente sem autorização.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">4. Propriedade intelectual</h2>
+          <p>
+            Todo texto, imagem, referência ou documento inserido e gerado por você nas ferramentas
+            pertence exclusivamente a você. O {SITE_CONFIG.name} não reivindica qualquer direito
+            sobre o conteúdo processado localmente no seu dispositivo.
+          </p>
+          <p>
+            A marca {SITE_CONFIG.name}, o design da interface, os textos institucionais e a
+            organização das páginas são protegidos pela legislação de propriedade intelectual
+            aplicável.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">
+            5. Isenção de garantias e limitação de responsabilidade
+          </h2>
+          <p>
+            O {SITE_CONFIG.name} é disponibilizado gratuitamente, &ldquo;no estado em que se
+            encontra&rdquo; (<em>as is</em>), sem garantia de disponibilidade ininterrupta ou de
+            adequação absoluta a toda exigência acadêmica ou administrativa específica. Não nos
+            responsabilizamos por eventuais perdas de prazos, reprovações, custos de impressão ou
+            incompatibilidades decorrentes de uso sem revisão prévia.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">
+            6. Publicidade e links de terceiros
+          </h2>
+          <p>
+            O site pode exibir anúncios (como Google AdSense) e links externos para produtos ou
+            referências úteis, incluindo links de afiliado. Sites de terceiros possuem suas
+            próprias políticas de privacidade e termos de uso, sobre os quais não temos controle.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-[#0F172A]">
+            7. Atualizações, legislação aplicável e contato
+          </h2>
+          <p>
+            Estes Termos podem ser alterados a qualquer momento para acompanhar a evolução das
+            ferramentas. O uso contínuo do site após alterações implica concordância com a versão
+            atualizada. Estes Termos são regidos pela legislação brasileira. Em caso de dúvidas,
+            escreva para{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              class="font-medium text-[#2563EB] underline decoration-blue-200 underline-offset-2 hover:text-[#1D4ED8]"
+            >
+              {SITE_CONFIG.email}
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import { FileText } from 'lucide-react';
+import { INSTITUTIONAL_LINKS, SITE_CONFIG, TOOL_ITEMS } from '@/config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-[#E2E8F0] bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a href="/" class="inline-flex items-center gap-2.5 text-[#0F172A]">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+            <FileText className="h-4 w-4" strokeWidth={2} aria-hidden={true} />
+          </span>
+          <span class="text-base font-bold tracking-tight">{SITE_CONFIG.name}</span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
+          Ferramentas gratuitas para formatação ABNT e preparo de documentos para impressão, com
+          processamento 100% local no seu navegador.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">Ferramentas</h2>
+        <ul class="mt-3 space-y-2.5">
+          {
+            TOOL_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm text-[#64748B] transition-colors hover:text-[#2563EB]"
+                >
+                  {item.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">Institucional</h2>
+        <ul class="mt-3 space-y-2.5">
+          {
+            INSTITUTIONAL_LINKS.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-[#64748B] transition-colors hover:text-[#2563EB]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#E2E8F0] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
+      <p>© {currentYear} {SITE_CONFIG.name}. Todos os direitos reservados.</p>
+      <p>Processamento 100% no navegador • Sem envio de arquivos para servidores.</p>
+    </div>
+  </div>
+</footer>

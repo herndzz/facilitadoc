@@ -1,0 +1,57 @@
+---
+export interface Props {
+  format?: 'horizontal' | 'rectangle';
+  slotId?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  format = 'horizontal',
+  slotId,
+  label = 'Publicidade',
+  class: className = '',
+} = Astro.props;
+
+const isDev = import.meta.env.DEV;
+const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const hasLiveAd = Boolean(!isDev && adClient && slotId);
+
+const heightClass = format === 'rectangle' ? 'min-h-[250px]' : 'min-h-[90px]';
+const heightLabel = format === 'rectangle' ? '250px' : '90px';
+---
+
+{
+  isDev ? (
+    <aside
+      aria-label={label}
+      class={`flex w-full items-center justify-center rounded-xl border border-dashed border-[#CBD5E1] bg-slate-100/70 px-4 text-center ${heightClass} ${className}`.trim()}
+    >
+      <span class="text-xs font-medium tracking-wide text-[#64748B]">
+        {label} (placeholder de desenvolvimento • {heightLabel})
+      </span>
+    </aside>
+  ) : hasLiveAd ? (
+    <aside aria-label={label} class={`flex w-full flex-col items-center ${className}`.trim()}>
+      <span class="mb-1 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
+        {label}
+      </span>
+      <div class={`flex w-full items-center justify-center overflow-hidden rounded-xl ${heightClass}`}>
+        <ins
+          class="adsbygoogle block w-full"
+          style="display:block"
+          data-ad-client={adClient}
+          data-ad-slot={slotId}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </div>
+    </aside>
+  ) : (
+    <div
+      aria-hidden="true"
+      data-ad-slot-reserved={format}
+      class={`w-full ${heightClass} ${className}`.trim()}
+    />
+  )
+}
