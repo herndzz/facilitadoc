@@ -1,0 +1,267 @@
+---
+import { CheckCircle2, ChevronDown, ChevronRight, FileText } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/ui/AdSlot.astro';
+import AffiliateCard from '@/components/ui/AffiliateCard';
+import TextCleaner from '@/components/tools/TextCleaner';
+import { SITE_CONFIG } from '@/config/site';
+
+const pageTitle = `Limpador de Texto & Word ABNT — ${SITE_CONFIG.name}`;
+const pageDescription =
+  'Limpe quebras de linha de PDF, espaços duplicados, links e colchetes [1] direto no navegador e baixe seu texto em Word (.docx) formatado nas normas ABNT grátis.';
+
+const steps = [
+  {
+    number: '1',
+    title: 'Cole o texto copiado do PDF ou site',
+    description:
+      'Use Ctrl+V na caixa de texto ou clique em "Colar exemplo bagunçado" para testar na hora como a limpeza funciona.',
+  },
+  {
+    number: '2',
+    title: 'Ajuste as opções e clique em "Limpar Texto"',
+    description:
+      'Ative ou desative correção de quebras de PDF, remoção de espaços extras, limpeza de links/[1] e ajuste de maiúsculas/minúsculas.',
+  },
+  {
+    number: '3',
+    title: 'Copie ou baixe em Word (.docx) na ABNT',
+    description:
+      'Copie o texto limpo com um clique ou escolha Arial 12 / Times 12 e baixe o arquivo .docx já configurado no padrão ABNT.',
+  },
+] as const;
+
+const abntSpecs = [
+  {
+    item: 'Tamanho do papel',
+    value: 'A4 (21,0 × 29,7 cm)',
+    detail: '11906 × 16838 twips',
+  },
+  {
+    item: 'Margens',
+    value: 'Superior e esquerda: 3 cm • Inferior e direita: 2 cm',
+    detail: '1701 / 1134 twips',
+  },
+  {
+    item: 'Fonte e cor',
+    value: 'Arial ou Times New Roman, tamanho 12 pt, cor preta (#000000)',
+    detail: 'À sua escolha antes do download',
+  },
+  {
+    item: 'Espaçamento entre linhas',
+    value: '1,5 entre linhas',
+    detail: 'Padrão para corpo de texto ABNT',
+  },
+  {
+    item: 'Alinhamento',
+    value: 'Justificado',
+    detail: 'Bordas esquerda e direita alinhadas',
+  },
+  {
+    item: 'Recuo de primeira linha',
+    value: '1,25 cm (opcional)',
+    detail: '709 twips — pode ligar ou desligar',
+  },
+] as const;
+
+const faqs = [
+  {
+    question: 'Meu texto é enviado para algum servidor?',
+    answer:
+      'Não. Todo o processamento — tanto a limpeza do texto quanto a geração do arquivo Word (.docx) — acontece exclusivamente dentro do seu navegador. Seus trabalhos acadêmicos e textos inéditos nunca saem do seu dispositivo.',
+  },
+  {
+    question: 'O arquivo .docx gerado abre no Google Docs e no LibreOffice?',
+    answer:
+      'Sim. O documento é gerado no padrão aberto OpenXML (.docx), compatível com Microsoft Word, Google Docs, LibreOffice Writer e Apple Pages, preservando margens A4, fonte 12, espaçamento 1,5 e alinhamento justificado.',
+  },
+  {
+    question: 'A ferramenta preserva meus parágrafos reais ao consertar quebras de PDF?',
+    answer:
+      'Sim. O algoritmo junta apenas linhas quebradas no meio de frases (incluindo palavras hifenizadas) e preserva linhas vazias duplas, finais de parágrafo com pontuação e itens de lista, além de evitar quebrar abreviações comuns como "p.", "art." e "et al.".',
+  },
+  {
+    question: 'Posso continuar editando o arquivo Word depois de baixar?',
+    answer:
+      'Sim. O arquivo documento-abnt-facilitadoc.docx é totalmente editável: você pode inserir títulos, citações longas, notas de rodapé, capa ou ajustar algum detalhe exigido pelo manual da sua instituição de ensino.',
+  },
+] as const;
+
+const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
+const pageUrl = new URL('/limpar-texto', siteBase).toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Limpador de Texto & Word ABNT — FacilitaDoc',
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    inLanguage: SITE_CONFIG.lang,
+    description: pageDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BRL',
+    },
+    featureList: [
+      'Correção de quebras de linha copiadas de PDF',
+      'Remoção de espaços múltiplos e tabs extras',
+      'Remoção de links soltos e marcações numéricas [1]',
+      'Conversão de maiúsculas e minúsculas em português',
+      'Exportação para Word (.docx) formatado nas normas ABNT',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <!-- Primeira dobra: título compacto + ferramenta imediatamente visível -->
+  <section class="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-[#64748B]">
+      <a href="/" class="transition-colors hover:text-[#2563EB]">Início</a>
+      <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden={true} />
+      <span class="font-medium text-[#0F172A]">Limpar Texto</span>
+    </nav>
+
+    <header class="mb-5">
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+        Limpador de Texto &amp; Word ABNT
+      </h1>
+      <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+        Corrija quebras de linha de PDF, espaços extras e sujeira de cópia em um clique — e baixe
+        pronto em <strong>.docx</strong> no padrão ABNT.
+      </p>
+    </header>
+
+    <TextCleaner client:load />
+  </section>
+
+  <!-- Separador com espaço reservado de anúncio (zero CLS) -->
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <AdSlot format="horizontal" class="my-6 sm:my-8" />
+  </section>
+
+  <!-- Conteúdo de apoio / SEO -->
+  <section class="mx-auto max-w-5xl space-y-10 px-4 pt-4 pb-14 sm:px-6 sm:pb-16 lg:px-8">
+    <!-- Como limpar em 3 passos -->
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+        Como limpar texto copiado de PDF em 3 passos
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#64748B] sm:text-[0.95rem]">
+        Quando copiamos trechos de artigos em PDF ou páginas da web, o texto costuma vir cheio de
+        quebras de linha prematuras, espaços duplicados e marcações como <code>[1]</code>. Veja
+        como resolver rapidamente:
+      </p>
+
+      <ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          steps.map((step) => (
+            <li class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-sm font-bold text-white">
+                {step.number}
+              </span>
+              <h3 class="mt-3 text-sm font-bold text-[#0F172A] sm:text-[0.95rem]">{step.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                {step.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <!-- Normas ABNT aplicadas no Word -->
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex items-start gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
+          <FileText className="h-5 w-5" strokeWidth={2} aria-hidden={true} />
+        </span>
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+            Quais normas ABNT são aplicadas no arquivo Word?
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#64748B] sm:text-[0.95rem]">
+            Ao clicar em <strong>Baixar em Word (.docx) na ABNT</strong>, o arquivo já sai com as
+            principais configurações de corpo de texto da <strong>ABNT NBR 14724</strong>:
+          </p>
+        </div>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {
+          abntSpecs.map((spec) => (
+            <div class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+                strokeWidth={2.2}
+                aria-hidden={true}
+              />
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
+                  {spec.item}
+                </dt>
+                <dd class="mt-0.5 text-sm font-semibold text-[#0F172A]">{spec.value}</dd>
+                <dd class="mt-0.5 text-xs text-[#64748B]">{spec.detail}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-5 text-xs leading-relaxed text-[#64748B]">
+        Dica: confirme sempre o manual da sua faculdade ou escola, pois algumas instituições fazem
+        pequenos ajustes locais (como escolher obrigatoriamente Arial ou Times New Roman).
+      </p>
+    </div>
+
+    <!-- Perguntas frequentes -->
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+        Perguntas frequentes
+      </h2>
+
+      <div class="mt-5 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0]">
+        {
+          faqs.map((faq) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F8FAFC] sm:text-[0.95rem] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-150 group-open:rotate-180"
+                  strokeWidth={2}
+                  aria-hidden={true}
+                />
+              </summary>
+              <div class="px-5 pb-4 text-sm leading-relaxed text-[#64748B]">{faq.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Recomendação discreta pós-uso -->
+    <AffiliateCard
+      icon="book"
+      badge="Dica de produtividade"
+      title="Vai imprimir seu TCC ou apostila depois de formatar?"
+      description="Se você imprime trabalhos com frequência, uma impressora tanque de tinta ou um guia atualizado de normas ABNT ajuda a economizar tempo e dinheiro ao longo do semestre."
+      ctaLabel="Ver impressoras tanque de tinta"
+      href="https://www.amazon.com.br/s?k=impressora+tanque+de+tinta"
+    />
+  </section>
+</BaseLayout>
