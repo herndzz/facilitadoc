@@ -1,0 +1,231 @@
+---
+import { CheckCircle2, ChevronDown, ChevronRight, FileText } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/ui/AdSlot.astro';
+import AffiliateCard from '@/components/ui/AffiliateCard';
+import AbntCoverGen from '@/components/tools/AbntCoverGen';
+import { AFFILIATE_OFFERS } from '@/lib/affiliates';
+import { SITE_CONFIG } from '@/config/site';
+
+const pageTitle = `Gerador de Capa e Folha de Rosto ABNT — ${SITE_CONFIG.name}`;
+const pageDescription =
+  'Crie capa e folha de rosto no padrão ABNT NBR 14724 com preview A4 em tempo real e baixe em Word (.docx) 100% editável com página 3 pronta para começar seu trabalho.';
+
+const specs = [
+  {
+    title: 'Margens oficiais A4',
+    detail: 'Superior e esquerda de 3 cm; inferior e direita de 2 cm (1701 / 1134 twips).',
+  },
+  {
+    title: 'Hierarquia da Capa',
+    detail:
+      'Instituição e curso no topo, autores em ordem alfabética abaixo, título centralizado em negrito e cidade/ano no rodapé.',
+  },
+  {
+    title: 'Folha de Rosto NBR 14724',
+    detail:
+      'Nota de natureza do trabalho com recuo de 8 cm a partir da margem esquerda, fonte 10 pt, justificada e espaçamento simples.',
+  },
+  {
+    title: 'Próxima página pronta',
+    detail:
+      'Quebra de página limpa após a capa e folha de rosto, entregando a página seguinte já formatada em 12 pt, espaçamento 1,5 e recuo 1,25 cm.',
+  },
+] as const;
+
+const models = [
+  {
+    label: 'Trabalho de Disciplina',
+    text: 'Trabalho acadêmico apresentado ao curso de [Nome do Curso] como requisito parcial para obtenção de nota na disciplina [Disciplina].',
+  },
+  {
+    label: 'TCC / Monografia',
+    text: 'Trabalho de Conclusão de Curso apresentado à [Nome da Instituição] como requisito parcial para obtenção do título de Bacharel em [Curso].',
+  },
+  {
+    label: 'Relatório de Estágio',
+    text: 'Relatório de Estágio Supervisionado apresentado ao curso de [Curso] da [Instituição] como requisito parcial para aprovação no período letivo.',
+  },
+] as const;
+
+const faqs = [
+  {
+    question: 'Os autores são colocados em ordem alfabética automaticamente?',
+    answer:
+      'Sim. Basta digitar um autor por linha que o gerador ordena automaticamente os nomes em ordem alfabética, tanto no preview A4 quanto no arquivo Word (.docx), seguindo a ABNT NBR 14724.',
+  },
+  {
+    question: 'A nota da Folha de Rosto realmente sai com recuo de 8 cm e fonte 10?',
+    answer:
+      'Sim. No arquivo .docx gerado, a nota de natureza (com disciplina e orientador, se informados) recebe exatamente indent left de 4535 twips (8 cm da margem esquerda), tamanho 20 half-points (10 pt), espaçamento simples e alinhamento justificado.',
+  },
+  {
+    question: 'Posso usar o arquivo Word gerado no Google Docs ou LibreOffice?',
+    answer:
+      'Sim. O documento segue o padrão OpenXML (.docx) 100% editável, abrindo corretamente no Microsoft Word, Google Docs e LibreOffice Writer. A página seguinte já fica formatada para você começar a digitar o trabalho.',
+  },
+  {
+    question: 'Qual fonte devo escolher: Arial 12 ou Times New Roman 12?',
+    answer:
+      'A ABNT permite ambas as fontes (Arial ou Times New Roman em tamanho 12 pt para o corpo e elementos pré-textuais, e 10 pt para notas). Use a mesma fonte em todo o trabalho e confirme se o manual da sua faculdade prefere uma específica.',
+  },
+] as const;
+
+const siteBase = Astro.site ?? new URL(SITE_CONFIG.url);
+const pageUrl = new URL('/capa-abnt', siteBase).toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Gerador de Capa e Folha de Rosto ABNT — FacilitaDoc',
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    inLanguage: SITE_CONFIG.lang,
+    description: pageDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BRL',
+    },
+    featureList: [
+      'Capa ABNT com margens 3×3×2×2 cm e múltiplos autores ordenados alfabeticamente',
+      'Folha de Rosto opcional com recuo de 8 cm, fonte 10 e espaçamento simples',
+      'Preview visual ao vivo da folha A4',
+      'Exportação em Word (.docx) 100% editável com página seguinte pronta para o texto',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-[#64748B]">
+      <a href="/" class="transition-colors hover:text-[#2563EB]">Início</a>
+      <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden={true} />
+      <span class="font-medium text-[#0F172A]">Capa ABNT</span>
+    </nav>
+
+    <header class="mb-5">
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+        Gerador de Capa e Folha de Rosto ABNT
+      </h1>
+      <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+        Monte capa e folha de rosto no padrão <strong>ABNT NBR 14724</strong> com preview A4 ao
+        vivo e baixe o arquivo Word (<strong>.docx</strong>) pronto para continuar seu trabalho.
+      </p>
+    </header>
+
+    <AbntCoverGen client:load />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <AdSlot format="horizontal" class="my-6 sm:my-8" />
+  </section>
+
+  <section class="mx-auto max-w-6xl space-y-10 px-4 pt-4 pb-14 sm:px-6 sm:pb-16 lg:px-8">
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex items-start gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+          <FileText className="h-5 w-5" strokeWidth={2} aria-hidden={true} />
+        </span>
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+            O que vai na Capa e na Folha de Rosto pela ABNT NBR 14724?
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#64748B] sm:text-[0.95rem]">
+            A capa é um elemento externo obrigatório e a folha de rosto reúne os dados essenciais de
+            identificação do trabalho. Confira o que nosso arquivo Word aplica automaticamente:
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {
+          specs.map((item) => (
+            <div class="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+                strokeWidth={2.2}
+                aria-hidden={true}
+              />
+              <div>
+                <h3 class="text-sm font-bold text-[#0F172A]">{item.title}</h3>
+                <p class="mt-0.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                  {item.detail}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+        Modelos prontos de Natureza do Trabalho
+      </h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-[#64748B]">
+        Você pode copiar e adaptar um dos textos abaixo no campo <strong>Natureza do trabalho</strong>
+        da Folha de Rosto:
+      </p>
+
+      <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          models.map((model) => (
+            <article class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <h3 class="text-sm font-bold text-[#0F172A]">{model.label}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#475569] sm:text-sm">{model.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+        Perguntas frequentes
+      </h2>
+
+      <div class="mt-5 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0]">
+        {
+          faqs.map((faq) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F8FAFC] sm:text-[0.95rem] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-150 group-open:rotate-180"
+                  strokeWidth={2}
+                  aria-hidden={true}
+                />
+              </summary>
+              <div class="px-5 pb-4 text-sm leading-relaxed text-[#64748B]">{faq.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
+    <AffiliateCard
+      icon={AFFILIATE_OFFERS.inkTankPrinter.icon}
+      badge={AFFILIATE_OFFERS.inkTankPrinter.badge}
+      title={AFFILIATE_OFFERS.inkTankPrinter.title}
+      description={AFFILIATE_OFFERS.inkTankPrinter.description}
+      ctaLabel={AFFILIATE_OFFERS.inkTankPrinter.ctaLabel}
+      href={AFFILIATE_OFFERS.inkTankPrinter.href}
+    />
+  </section>
+</BaseLayout>
